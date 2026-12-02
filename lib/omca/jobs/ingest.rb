@@ -65,6 +65,13 @@ module Omca
             delim: Omca.sgdelim,
             treat_as_null: [Omca.nullvalue]
           transform Delete::EmptyFields, usenull: true
+
+          if rectype == "collectionobject" && Omca.db_iteration == 0
+            transform Delete::Fields,
+              fields: %i[objectproductionorganizationrole
+                         objectproductionpersonrole objectproductionplacerole
+                         techniquetype]
+          end
         end
       end
     end

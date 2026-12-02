@@ -251,7 +251,8 @@ module Omca
               to: :materialtechniquedescription
           when "collectionobjects_common"
             transform Delete::Fields,
-              fields: %i[collection distinguishingfeatures]
+              fields: %i[collection distinguishingfeatures numberofobjects
+                        ownershipexchangepricecurrency]
           when "collectionobjects_common_comments"
             transform Omca::Xforms::Remap::AddDistinguishingfeatureComments,
               lookup: collectionobjects
