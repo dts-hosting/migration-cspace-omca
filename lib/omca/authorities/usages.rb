@@ -80,7 +80,6 @@ module Omca
         return unless val.start_with?("urn:cspace:")
         return if val[":vocabularies:"]
         return if field.end_with?("refname")
-        return if field == "computedcurrentlocation"
 
         base["field"] = field
         termdata = Omca::Refname.add_parsed_detail(base, val)

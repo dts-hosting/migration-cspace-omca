@@ -21,8 +21,8 @@ module Omca
             [
               Omca::Mappers.authority_type_by_rectype(vals[0]),
               Omca::Mappers.auth_vocab_shortid(*vals)
-            ]
-          end
+            ].compact
+          end.reject(&:empty?)
       end
   end
 end
