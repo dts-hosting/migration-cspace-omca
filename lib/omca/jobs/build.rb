@@ -55,7 +55,9 @@ module Omca
 
           cfg = Omca::Mappings::Db.build_children_config_for(table)
 
-          if cfg.empty?
+          if table == "groups_common"
+            # passthrough
+          elsif cfg.empty?
             transform Omca::Xforms::DropAllRows
           else
             cfg.each do |tbl, type|
